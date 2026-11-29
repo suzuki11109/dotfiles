@@ -162,6 +162,15 @@
   (define-key evil-normal-state-map (kbd "C-p") nil)
   (define-key evil-normal-state-map [remap yank-pop] nil)
 
+
+  (evil-define-text-object +evil-entire-buffer (count &optional beg end type)
+    "Select the entire buffer."
+    (list (point-min) (point-max)))
+
+  (define-key evil-inner-text-objects-map "g" #'+evil-entire-buffer)
+  (define-key evil-outer-text-objects-map "g" #'+evil-entire-buffer)
+
+
   ;; (defun evil-insert-at-process-mark ()
   ;;   (interactive)
   ;;   (comint-goto-process-mark)

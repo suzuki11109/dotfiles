@@ -14,7 +14,7 @@ echo "Pulling Emacs source"
 echo "========================================"
 
 if [ ! -d "$EMACS_SRC/.git" ]; then
-    git clone --depth 1 --branch "$EMACS_BRANCH" https://git.savannah.gnu.org/git/emacs.git "$EMACS_SRC"
+    git clone --depth 1 --branch "$EMACS_BRANCH" git://git.savannah.gnu.org/emacs.git "$EMACS_SRC"
 else
     git -C "$EMACS_SRC" pull --ff-only
 fi
