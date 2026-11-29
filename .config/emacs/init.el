@@ -946,7 +946,10 @@ of the tab bar."
     "gL" 'magit-log-buffer-file
     "gR" 'magit-rebase-current-on-origin-develop
     )
-  :bind (:map magit-diff-section-map
+  :bind
+  (:map magit-status-mode-map
+              ("<escape>" . keyboard-escape-quit))
+  (:map magit-diff-section-map
               ("RET" . magit-diff-visit-worktree-file)
               ("<C-return>" . magit-diff-visit-file))
   :custom
@@ -2829,11 +2832,14 @@ DOCSTRING describes what the command does."
     "al" 'eca-chat-inline-prompt
     "aw" 'eca-rewrite
     "ab" 'eca-chat-toggle-window)
-  (:states '(normal insert)
+  (:states '(normal)
            :keymaps 'eca-chat-mode-map
-           "M-RET" 'eca-chat-send-prompt-at-chat
-           "C-c C-k" 'eca-stop
+           "g]" 'eca-chat-next-tab
+           "g[" 'eca-chat-previous-tab
            "<tab>" 'eca-chat-toggle-expandable-block)
+  ;; (:states '(normal insert)
+  ;;          :keymaps 'eca-chat-mode-map
+  ;;          "M-RET" 'eca-chat-send-prompt-at-chat)
   (:states '(insert)
            :keymaps 'eca-chat-mode-map
            "C-y" #'yank)
