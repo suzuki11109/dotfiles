@@ -633,19 +633,15 @@
 #+begin_src emacs-lisp
 (setq custom-safe-themes t)
 
-(use-package batppuccin
-  :custom
-  (batppuccin-flat-mode-line t)
-  (batppuccin-use-variable-pitch t)
+(use-package catppuccin-theme
+  :init
+  (setq catppuccin-highlight-matches t)
+  (load-theme 'catppuccin :no-confirm)
   :config
-  (load-theme 'batppuccin-mocha t)
-  (batppuccin-with-colors
-              (set-face-attribute 'font-lock-variable-name-face nil :foreground bat-text)
-              (set-face-attribute 'font-lock-property-use-face nil :foreground bat-text)
-              (set-face-attribute 'font-lock-property-name-face nil :foreground bat-text)
-              (set-face-attribute 'font-lock-comment-face nil :foreground bat-overlay0)
-              (set-face-attribute 'line-number nil :foreground bat-overlay0)
-              )
+  (with-eval-after-load 'org
+    (set-face-attribute 'org-block nil :foreground (catppuccin-get-color 'text))
+    (set-face-attribute 'org-meta-line nil :foreground (catppuccin-get-color 'overlay1))
+    )
   )
 #+end_src
 * Modeline
@@ -1613,29 +1609,29 @@ targets."
   (add-to-list 'org-structure-template-alist '("js" . "src js"))
 
   (add-to-list 'org-modules 'org-habit t)
+
+  ;; Resize Org headings
+  (dolist (face '((org-document-title . 1.5)
+                  (org-level-1 . 1.35)
+                  (org-level-2 . 1.2)
+                  (org-level-3 . 1.1)
+                  (org-level-4 . 1.05)))
+    (set-face-attribute (car face) nil
+                        :inherit 'variable-pitch
+                        :height (cdr face)
+                        :weight 'bold))
+
+  ;; Ensure that anything that should be fixed-pitch in Org files appears that way
+  (dolist (face '(org-block org-code org-verbatim org-table
+                            org-formula org-checkbox org-date
+                            org-tag org-todo org-done
+                            org-special-keyword org-meta-line
+                            org-property-value org-drawer
+                            org-indent org-hide org-meta-line))
+    (when (facep face)
+      (set-face-attribute face nil :inherit 'fixed-pitch)))
+
   :preface
-  (defun +org-mode-setup ()
-    ;; Resize Org headings
-    ;; (dolist (face '((org-document-title . 1.45)
-    ;;                 (org-level-1 . 1.35)
-    ;;                 (org-level-2 . 1.3)
-    ;;                 (org-level-3 . 1.2)
-    ;;                 (org-level-4 . 1.1)
-    ;;                 (org-level-5 . 1.0)
-    ;;                 (org-level-6 . 1.0)
-    ;;                 (org-level-7 . 1.0)
-    ;;                 (org-level-8 . 1.0)))
-    ;;   (set-face-attribute (car face) nil :height (cdr face)))
-
-    ;; Ensure that anything that should be fixed-pitch in Org files appears that way
-    (dolist (face '(org-table org-tag org-verbatim org-list-dt org-hide
-                              org-date org-formula
-                              org-checkbox org-special-keyword))
-      (set-face-attribute face nil :inherit 'fixed-pitch))
-
-    (set-face-attribute 'org-block nil :inherit 'fixed-pitch)
-    (set-face-attribute 'org-meta-line nil :inherit '(font-lock-comment-face fixed-pitch))
-    )
 
   (defun +evil-org-insert-heading-respect-content ()
     "Insert heading and enable evil insert mode."
@@ -1652,7 +1648,6 @@ targets."
     (evil-insert-state)
     )
   :hook (org-mode . variable-pitch-mode)
-  :hook (org-mode . +org-mode-setup)
   :general
   (:keymaps 'org-mode-map
             "C-S-<return>" '+evil-org-insert-heading-above
@@ -1660,10 +1655,6 @@ targets."
   (localleader-def
     :keymaps 'org-mode-map
     "j" 'consult-org-heading
-    ;; "h" 'org-toggle-heading
-    ;; "i" 'org-toggle-item
-    ;; "x" 'org-toggle-checkbox
-    ;; "t" 'org-todo
     )
   )
 
