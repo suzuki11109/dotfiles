@@ -1379,8 +1379,6 @@ targets."
   (setq org-edit-src-content-indentation 0)
   (setq org-fontify-quote-and-verse-blocks t)
   (setq org-fontify-whole-heading-line t)
-  ;; (setq org-hide-leading-stars t)
-  (setq org-adapt-indentation t)
   (setq org-pretty-entities t)
   (setq org-ellipsis "…")
   (setq org-auto-align-tags nil)
@@ -1461,12 +1459,6 @@ targets."
     )
   )
 
-
-(use-package org-indent
-  :ensure nil
-  :custom-face (org-indent ((t (:inherit fixed-pitch))))
-  :hook
-  (org-mode . org-indent-mode))
 
 (use-package org-appear
   :custom
