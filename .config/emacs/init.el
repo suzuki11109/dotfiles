@@ -406,10 +406,10 @@
 (setq frame-resize-pixelwise t)
 (setq switch-to-buffer-obey-display-actions t)
 
-(setq window-divider-default-places t
-      window-divider-default-bottom-width 1
-      window-divider-default-right-width 1)
-(window-divider-mode 1)
+;; (setq window-divider-default-places t
+;;       window-divider-default-bottom-width 1
+;;       window-divider-default-right-width 1)
+;; (window-divider-mode 1)
 
 (use-package ace-window
   :defer t
@@ -497,11 +497,21 @@
               (when buffer-file-name (ignore-errors (recenter)))))
 
 (setq custom-safe-themes t)
-(use-package catppuccin-theme
+
+(use-package batppuccin
   :custom
-  (catppuccin-height-title-3 1.1)
-  :init
-  (load-theme 'catppuccin :no-confirm))
+  (batppuccin-flat-mode-line t)
+  (batppuccin-use-variable-pitch t)
+  :config
+  (load-theme 'batppuccin-mocha t)
+  (batppuccin-with-colors
+              (set-face-attribute 'font-lock-variable-name-face nil :foreground bat-text)
+              (set-face-attribute 'font-lock-property-use-face nil :foreground bat-text)
+              (set-face-attribute 'font-lock-property-name-face nil :foreground bat-text)
+              (set-face-attribute 'font-lock-comment-face nil :foreground bat-overlay0)
+              (set-face-attribute 'line-number nil :foreground bat-overlay0)
+              )
+  )
 
 (line-number-mode 1)
 (column-number-mode 1)
@@ -510,7 +520,7 @@
 (setq mode-line-collapse-minor-modes '(not flycheck-mode lsp-mode))
 
 (use-package doom-modeline
-  :vc (:url "https://github.com/seagle0128/doom-modeline" :rev "2d6828870bce42c3de6feebe1e70d9edc46515a6")
+  :vc (:url "https://github.com/seagle0128/doom-modeline" :rev "057ec6d33bac21276829f667e74c49909e719ddd")
   :custom
   (doom-modeline-bar-width 0)
   (doom-modeline-height 32)
@@ -1369,7 +1379,7 @@ targets."
   (setq org-edit-src-content-indentation 0)
   (setq org-fontify-quote-and-verse-blocks t)
   (setq org-fontify-whole-heading-line t)
-  (setq org-hide-leading-stars t)
+  ;; (setq org-hide-leading-stars t)
   (setq org-adapt-indentation t)
   (setq org-pretty-entities t)
   (setq org-ellipsis "…")
@@ -1400,23 +1410,24 @@ targets."
   :preface
   (defun +org-mode-setup ()
     ;; Resize Org headings
-    (dolist (face '((org-document-title . 1.45)
-                    (org-level-1 . 1.35)
-                    (org-level-2 . 1.3)
-                    (org-level-3 . 1.2)
-                    (org-level-4 . 1.1)
-                    (org-level-5 . 1.0)
-                    (org-level-6 . 1.0)
-                    (org-level-7 . 1.0)
-                    (org-level-8 . 1.0)))
-      (set-face-attribute (car face) nil :height (cdr face)))
+    ;; (dolist (face '((org-document-title . 1.45)
+    ;;                 (org-level-1 . 1.35)
+    ;;                 (org-level-2 . 1.3)
+    ;;                 (org-level-3 . 1.2)
+    ;;                 (org-level-4 . 1.1)
+    ;;                 (org-level-5 . 1.0)
+    ;;                 (org-level-6 . 1.0)
+    ;;                 (org-level-7 . 1.0)
+    ;;                 (org-level-8 . 1.0)))
+    ;;   (set-face-attribute (car face) nil :height (cdr face)))
 
     ;; Ensure that anything that should be fixed-pitch in Org files appears that way
     (dolist (face '(org-table org-tag org-verbatim org-list-dt org-hide
                               org-date org-formula
                               org-checkbox org-special-keyword))
       (set-face-attribute face nil :inherit 'fixed-pitch))
-    (set-face-attribute 'org-block nil :foreground (catppuccin-get-color 'text) :inherit 'fixed-pitch)
+
+    (set-face-attribute 'org-block nil :inherit 'fixed-pitch)
     (set-face-attribute 'org-meta-line nil :inherit '(font-lock-comment-face fixed-pitch))
     )
 
