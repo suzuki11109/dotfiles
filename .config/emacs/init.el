@@ -1416,7 +1416,7 @@ targets."
   ;; Ensure that anything that should be fixed-pitch in Org files appears that way
   (dolist (face '(org-block org-code org-verbatim org-table
                             org-formula org-checkbox org-date
-                            org-tag org-todo org-done
+                            org-tag
                             org-special-keyword org-meta-line
                             org-property-value org-drawer
                             org-indent org-hide org-meta-line))
@@ -1502,6 +1502,8 @@ targets."
 
 (use-package evil-org
   :after (evil org)
+  :config
+  (evil-org-set-key-theme '(todo))
   :hook (org-mode . evil-org-mode))
 
 (use-package eldoc
