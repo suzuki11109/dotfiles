@@ -1354,6 +1354,7 @@ targets."
   (add-to-list 'completion-at-point-functions #'yasnippet-capf))
 
 (use-package orderless
+  :vc (:url "https://github.com/oantolin/orderless" :rev "4ca773f20884ce49d142bd9f45da067edb415473")
   :init
   (setq completions-detailed t)
   (setq completion-ignore-case t
@@ -1723,6 +1724,15 @@ targets."
   (go-ts-mode . +go-mode-setup)
   (go-ts-mode . apheleia-mode)
   (go-ts-mode . lsp-deferred)
+  :general-config
+  (localleader-def
+    :keymaps 'go-ts-mode-map
+    ;; "b" '(:ignore t :wk "build")
+    ;; "br" 'go-run
+    "t" '(:ignore t :wk "test")
+    "ta" 'go-ts-mode-test-this-package
+    "tf" 'go-ts-mode-test-this-file
+    "tt" 'go-ts-mode-test-function-at-point)
   )
 
 (use-package templ-ts-mode
@@ -1733,22 +1743,6 @@ targets."
   :hook
   (templ-ts-mode . +templ-ts-mode-setup)
   (templ-ts-mode . lsp-deferred))
-
-(use-package gotest
-  :after go-ts-mode
-  :general
-  (localleader-def
-    :keymaps 'go-ts-mode-map
-    "b" '(:ignore t :wk "build")
-    "br" 'go-run
-    "t" '(:ignore t :wk "test")
-    "ta" 'go-test-current-project
-    "tb" 'go-test-current-benchmark
-    "tf" 'go-test-current-file
-    "tl" 'go-test-current-test-cache
-    "tt" 'go-test-current-test)
-  :custom
-  (go-test-verbose t))
 
 (use-package rust-ts-mode
   :mode ("\\.rs\\'" . rust-ts-mode)
