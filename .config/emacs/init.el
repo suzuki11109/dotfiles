@@ -261,6 +261,7 @@
     (if-let* ((elt (assq sym evil-collection-mode-list)))
         (cl-callf2 delete elt evil-collection-mode-list)
       (cl-callf2 delq sym evil-collection-mode-list)))
+
   (evil-collection-init)
   )
 
@@ -2807,10 +2808,21 @@ DOCSTRING describes what the command does."
   (tesseract file tesseract-default-language))
 
 (use-package eca
+  :preface
+  (defun +eca-chat--key-pressed-newline ()
+    (interactive)
+    (if (eca-chat--completion-active-p)
+        (eca-chat--completion-accept)
+      (eca-chat--key-pressed-newline)))
+
+  (defun +eca-chat-mode-setup ()
+    (setq-local scroll-margin 1)
+    (evil-insert-state)
+    (dolist (key (list (kbd "RET") [return]))
+      (evil-local-set-key 'insert key #'+eca-chat--key-pressed-newline)))
+
   :hook
-  (eca-chat-mode . (lambda ()
-                     (setq-local scroll-margin 1)
-                     (evil-insert-state)))
+  (eca-chat-mode . +eca-chat-mode-setup)
   :custom
   (eca-chat-expand-pending-approval-tools nil)
   (eca-chat-window-width 0.45)
@@ -2822,14 +2834,12 @@ DOCSTRING describes what the command does."
     "al" 'eca-chat-inline-prompt
     "aw" 'eca-rewrite
     "ab" 'eca-chat-toggle-window)
+  :general-config
   (:states '(normal)
            :keymaps 'eca-chat-mode-map
            "g]" 'eca-chat-next-tab
            "g[" 'eca-chat-previous-tab
            "<tab>" 'eca-chat-toggle-expandable-block)
-  ;; (:states '(normal insert)
-  ;;          :keymaps 'eca-chat-mode-map
-  ;;          "M-RET" 'eca-chat-send-prompt-at-chat)
   (:states '(insert)
            :keymaps 'eca-chat-mode-map
            "C-y" #'yank)
