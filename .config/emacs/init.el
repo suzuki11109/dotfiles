@@ -2807,6 +2807,9 @@ DOCSTRING describes what the command does."
   (interactive "fSelect file for OCR: ")
   (tesseract file tesseract-default-language))
 
+(when-let ((secret (auth-source-pick-first-password :host "deepseek.com" :user "apikey")))
+  (setenv "DEEPSEEK_API_KEY" secret))
+
 (use-package eca
   :preface
   (defun +eca-chat--key-pressed-newline ()
@@ -2843,6 +2846,16 @@ DOCSTRING describes what the command does."
   (:states '(insert)
            :keymaps 'eca-chat-mode-map
            "C-y" #'yank)
+  )
+
+(use-package agent-shell
+  :commands (agent-shell)
+  :config
+  (evil-define-key '(normal) agent-shell-mode-map (kbd "TAB") #'agent-shell-ui-toggle-fragment)
+  (evil-define-key '(normal) agent-shell-mode-map [tab] #'agent-shell-ui-toggle-fragment)
+  :general
+  (leader-def
+    "as" 'agent-shell-deepseek-start-agent)
   )
 
 (use-package gptel

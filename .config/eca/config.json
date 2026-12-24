@@ -4,7 +4,7 @@
     "deepseek": {
       "api": "openai-chat",
       "url": "https://api.deepseek.com",
-      "keyRc": "deepseek.com",
+      //"keyRc": "deepseek.com",
       "models": {
         "deepseek-flash": {},
         "deepseek-v4-pro": {}
