@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Battery_battery_additional</key>
+	<string>none</string>
+	<key>Battery_battery_color</key>
+	<true/>
+	<key>Battery_battery_xlSize</key>
+	<false/>
+	<key>CPU_mini_color</key>
+	<string>utilization</string>
+	<key>CPU_updateInterval</key>
+	<integer>5</integer>
+	<key>CPU_updateTopInterval</key>
+	<integer>5</integer>
+	<key>CombinedModules</key>
+	<true/>
+	<key>CombinedModules_icon</key>
+	<false/>
+	<key>CombinedModules_popup</key>
+	<false/>
+	<key>CombinedModules_separator</key>
+	<false/>
+	<key>CombinedModules_spacing</key>
+	<string>4</string>
+	<key>Disk_state</key>
+	<false/>
+	<key>LaunchAtLoginNext</key>
+	<true/>
+	<key>NSOSPLastRootDirectory</key>
+	<data>
+	Ym9va6gCAAAAAAUQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+	AAAAAAAAAAAAAAAAAIgBAAAEAAAAAwMAAAAAACAFAAAAAQEAAFVzZXJzAAAAAwAAAAEB
+	AABha2kACQAAAAEBAABEb2N1bWVudHMAAAAMAAAAAQYAABAAAAAgAAAALAAAAAgAAAAE
+	AwAAnUcAAAAAAAAIAAAABAMAACXgBAAAAAAACAAAAAQDAAB3JmsCAAAAAAwAAAABBgAA
+	VAAAAGQAAAB0AAAACAAAAAAEAABByD0UjnjEExgAAAABAgAAAgAAAAAAAAAPAAAAAAAA
+	AAAAAAAAAAAAAAAAAAEFAAAIAAAABAMAAAEAAAAAAAAABAAAAAMDAAD1AQAACAAAAAEJ
+	AABmaWxlOi8vLwwAAAABAQAATWFjaW50b3NoIEhECAAAAAQDAAAAUKEbcwAAAAgAAAAA
+	BAAAQchq/ZMAAAAkAAAAAQEAADkxQ0MwN0I3LUMyOUYtNDM5OS04OUYxLUI0MkEzNkNF
+	MDBFMRgAAAABAgAAgQAAAAEAAADvEwAAAQAAAAAAAAAAAAAAAQAAAAEBAAAvAAAA2AAA
+	AP7///8BAAAAAAAAABEAAAAEEAAAQAAAAAAAAAAFEAAAhAAAAAAAAAAQEAAAqAAAAAAA
+	AABAEAAAmAAAAAAAAAACIAAAfAEAAAAAAAAFIAAA7AAAAAAAAAAQIAAA/AAAAAAAAAAR
+	IAAAMAEAAAAAAAASIAAAEAEAAAAAAAATIAAAIAEAAAAAAAAgIAAAXAEAAAAAAAAwIAAA
+	yAAAAAAAAAABwAAA0AAAAAAAAAARwAAAIAAAAAAAAAASwAAA4AAAAAAAAAAB0AAAyAAA
+	AAAAAAAQ0AAABAAAAAAAAAA=
+	</data>
+	<key>NSStatusItem Preferred Position CombinedModules</key>
+	<real>356</real>
+	<key>NSToolbar Configuration eu.exelban.Stats.Settings.Toolbar</key>
+	<dict>
+		<key>TB Display Mode</key>
+		<integer>1</integer>
+		<key>TB Icon Size Mode</key>
+		<integer>1</integer>
+		<key>TB Is Shown</key>
+		<true/>
+		<key>TB Size Mode</key>
+		<integer>1</integer>
+	</dict>
+	<key>NSWindow Frame eu.exelban.Stats.Settings.WindowFrame</key>
+	<string>601 350 728 480 0 0 1920 1049 </string>
+	<key>Network_state</key>
+	<false/>
+	<key>RAM_mini_color</key>
+	<string>pressure</string>
+	<key>RAM_updateInterval</key>
+	<integer>5</integer>
+	<key>RAM_updateTopInterval</key>
+	<integer>5</integer>
+	<key>Sensors_barChart_position</key>
+	<integer>3</integer>
+	<key>Sensors_label_position</key>
+	<integer>2</integer>
+	<key>Sensors_mini_position</key>
+	<integer>1</integer>
+	<key>Sensors_sensors_mode</key>
+	<string>automatic</string>
+	<key>Sensors_sensors_monospacedFont</key>
+	<false/>
+	<key>Sensors_sensors_size</key>
+	<false/>
+	<key>Sensors_stack_position</key>
+	<integer>0</integer>
+	<key>Sensors_state</key>
+	<true/>
+	<key>Sensors_updateInterval</key>
+	<integer>5</integer>
+	<key>Sensors_widget</key>
+	<string>sensors</string>
+	<key>dockIcon</key>
+	<false/>
+	<key>keep_menubar_positions</key>
+	<false/>
+	<key>remote_tokens_migrated_to_keychain</key>
+	<true/>
+	<key>runAtLoginInitialized</key>
+	<true/>
+	<key>sensor_Average CPU</key>
+	<true/>
+	<key>sensor_Hottest CPU</key>
+	<true/>
+	<key>setupProcess</key>
+	<true/>
+	<key>support_pending</key>
+	<false/>
+	<key>support_pending_ts</key>
+	<integer>1797477087</integer>
+	<key>support_ts</key>
+	<integer>1797477087</integer>
+	<key>update-interval</key>
+	<string>Never</string>
+	<key>updater_check_ts</key>
+	<integer>1771682270</integer>
+	<key>version</key>
+	<string>3.1.6</string>
+</dict>
+</plist>
